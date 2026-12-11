@@ -7,6 +7,7 @@ import { AcquisitionPage } from '@/pages/AcquisitionPage';
 import { EngagementPage } from '@/pages/EngagementPage';
 import { ProductPage } from '@/pages/ProductPage';
 import { QualityPage } from '@/pages/QualityPage';
+import { AutoApplyPage } from '@/pages/AutoApplyPage';
 import { UsersPage } from '@/pages/UsersPage';
 import { UserDetailPage } from '@/pages/UserDetailPage';
 
@@ -26,6 +27,7 @@ export function App() {
         <Route path="/engagement" element={<EngagementPage />} />
         <Route path="/product" element={<ProductPage />} />
         <Route path="/quality" element={<QualityPage />} />
+        <Route path="/auto-apply" element={<AutoApplyPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/users/:id" element={<UserDetailPage />} />
       </Route>

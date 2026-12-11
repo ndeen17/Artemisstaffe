@@ -6,6 +6,7 @@ import {
   EngagementIcon,
   ProductIcon,
   QualityIcon,
+  CheckCircleIcon,
   UsersIcon,
   LogoutIcon,
 } from '@/components/icons';
@@ -26,6 +27,7 @@ const NAV: NavItem[] = [
   { to: '/engagement', label: 'Engagement', icon: EngagementIcon },
   { to: '/product', label: 'Product', icon: ProductIcon },
   { to: '/quality', label: 'Quality', icon: QualityIcon },
+  { to: '/auto-apply', label: 'Auto-apply', icon: CheckCircleIcon },
   { to: '/users', label: 'Users', icon: UsersIcon },
 ];
 
