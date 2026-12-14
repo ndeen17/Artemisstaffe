@@ -9,6 +9,7 @@ import {
   CheckCircleIcon,
   UsersIcon,
   LogoutIcon,
+  AgentsIcon,
 } from '@/components/icons';
 import { useAuthStore } from '@/store/authStore';
 import { signOut } from '@/api/admin';
@@ -28,6 +29,7 @@ const NAV: NavItem[] = [
   { to: '/product', label: 'Product', icon: ProductIcon },
   { to: '/quality', label: 'Quality', icon: QualityIcon },
   { to: '/auto-apply', label: 'Auto-apply', icon: CheckCircleIcon },
+  { to: '/agents', label: 'Agents', icon: AgentsIcon },
   { to: '/users', label: 'Users', icon: UsersIcon },
 ];
 

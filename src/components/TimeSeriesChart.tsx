@@ -12,9 +12,11 @@ interface TimeSeriesChartProps {
   data: { date: string; count: number }[];
   height?: number;
   label?: string;
+  /** Show values with decimals (e.g. dollars); default whole numbers. */
+  format?: (value: number) => string;
 }
 
-export function TimeSeriesChart({ data, height = 240, label = 'Count' }: TimeSeriesChartProps) {
+export function TimeSeriesChart({ data, height = 240, label = 'Count', format }: TimeSeriesChartProps) {
   if (data.length === 0) {
     return (
       <div
@@ -47,7 +49,8 @@ export function TimeSeriesChart({ data, height = 240, label = 'Count' }: TimeSer
           tick={{ fontSize: 11, fill: '#9CA3AF' }}
           tickLine={false}
           axisLine={false}
-          allowDecimals={false}
+          allowDecimals={!!format}
+          tickFormatter={format}
         />
         <Tooltip
           contentStyle={{
@@ -55,7 +58,7 @@ export function TimeSeriesChart({ data, height = 240, label = 'Count' }: TimeSer
             border: '1px solid #E2E8F0',
             fontSize: 12,
           }}
-          formatter={(value: number) => [value, label]}
+          formatter={(value: number) => [format ? format(value) : value, label]}
         />
         <Area
           type="monotone"

@@ -198,3 +198,13 @@ export function SpinnerIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function AgentsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect x="6" y="6" width="12" height="12" rx="2" />
+      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      <rect x="10" y="10" width="4" height="4" rx="0.5" />
+    </svg>
+  );
+}
