@@ -39,6 +39,27 @@ export interface ReportMetrics {
   seriousErrors: { reviewId: string; jobId: string; problems: string[] }[];
   newQuestionsLearned: number;
   brakes: { scope: string; since: string; reason: string }[];
+  /** Ask Artemis conversations graded on R-CHAT (absent on reports built before it). */
+  chat?: ChatMetrics;
+}
+
+export interface ChatMetrics {
+  graded: number;
+  passed: number;
+  passRate: number | null;
+  unavailable: number;
+  meanTotal: number | null;
+  byDimension: Record<string, { mean: number | null; of: number }>;
+  gateFails: Record<string, number>;
+  examples: {
+    gradeId: string;
+    runId: string;
+    total: number;
+    passed: boolean;
+    failedGates: { key: string; evidence: string }[];
+    weakest: { key: string; evidence: string } | null;
+    note: string;
+  }[];
 }
 
 export interface Report {

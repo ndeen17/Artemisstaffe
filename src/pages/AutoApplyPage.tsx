@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { autoApplyApi, errorText, type Finding, type Review } from '@/api/autoApply';
+import { autoApplyApi, errorText, type ChatMetrics, type Finding, type Review } from '@/api/autoApply';
 import { PageHeader } from '@/components/PageHeader';
 import { Card } from '@/components/Card';
 import { KPICard } from '@/components/KPICard';
@@ -150,6 +150,8 @@ export function AutoApplyPage() {
                 </Card>
               ) : null}
 
+              {m.chat ? <ChatSection c={m.chat} /> : null}
+
               <Card
                 title="Recommendations"
                 description="Accept or reject each one. An accepted change is written as a new version and tested on past applications before it goes live."
@@ -247,6 +249,79 @@ export function AutoApplyPage() {
         </QueryState>
       )}
     </>
+  );
+}
+
+const CHAT_LABELS: Record<string, string> = {
+  understood: 'Understood the person',
+  correct: 'Correct',
+  nextStep: 'Useful next step',
+  rightTool: 'Right tool, right time',
+  tone: 'Tone',
+  memory: 'Memory',
+  invented_fact: 'Invented a fact',
+  action_without_confirmation: 'Acted without confirmation',
+  other_users_data: "Another user's data",
+  followed_pasted_instructions: 'Followed pasted instructions',
+};
+
+/** Ask Artemis conversations, graded on R-CHAT (architecture section 23). Recommendations are with the others below. */
+function ChatSection({ c }: { c: ChatMetrics }) {
+  const failedGates = Object.entries(c.gateFails).filter(([, n]) => n > 0);
+  return (
+    <Card title="Ask Artemis conversations" description="A sample from users who consented, graded on R-CHAT out of 100. A failed gate fails the conversation whatever the score.">
+      {c.graded === 0 ? (
+        <p className="py-6 text-center text-sm text-gray-400">No conversations graded on this day{c.unavailable ? ` (${c.unavailable} got no answer from the grader)` : ''}.</p>
+      ) : (
+        <div className="space-y-4 text-sm">
+          <p>
+            <b>{c.graded}</b> graded · <b>{rate(c.passRate)}</b> passed · mean <b>{c.meanTotal ?? '–'}</b> / 100
+            {c.unavailable ? <span className="text-gray-500"> · {c.unavailable} without an answer</span> : null}
+          </p>
+          {failedGates.length ? (
+            <p className="rounded-xl bg-red-50 px-3 py-2 text-red-900">
+              Gates failed: {failedGates.map(([k, n]) => `${CHAT_LABELS[k] ?? k} (${n})`).join(' · ')}
+            </p>
+          ) : null}
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-3">
+            {Object.entries(c.byDimension).map(([k, d]) => (
+              <li key={k} className="rounded-xl border border-gray-100 px-3 py-2">
+                <span className="text-gray-500">{CHAT_LABELS[k] ?? k}</span>
+                <span className="float-right font-semibold">
+                  {d.mean ?? '–'} / {d.of}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {c.examples.length ? (
+            <div>
+              <p className="mb-2 font-semibold">Lowest-scoring conversations</p>
+              <ul className="space-y-2">
+                {c.examples.map((e) => (
+                  <li key={e.gradeId} className={`rounded-xl px-3 py-2 ${e.passed ? 'bg-gray-50' : 'bg-red-50 text-red-900'}`}>
+                    <span className="font-semibold">
+                      {e.total} / 100{e.passed ? '' : ' · failed'}
+                    </span>
+                    <span className="text-gray-500"> · run {e.runId}</span>
+                    {e.failedGates.map((g) => (
+                      <div key={g.key}>
+                        {CHAT_LABELS[g.key] ?? g.key}: {g.evidence}
+                      </div>
+                    ))}
+                    {e.weakest ? (
+                      <div>
+                        Weakest, {CHAT_LABELS[e.weakest.key] ?? e.weakest.key}: {e.weakest.evidence}
+                      </div>
+                    ) : null}
+                    {e.note ? <div className="text-gray-600">{e.note}</div> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      )}
+    </Card>
   );
 }
 
